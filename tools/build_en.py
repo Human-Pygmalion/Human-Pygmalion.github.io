@@ -124,6 +124,8 @@ T = [
  ('alt="서울대학교 로고"', 'alt="Seoul National University logo"'),
  ('alt="서울과학기술대학교 로고"', 'alt="Seoul National University of Science and Technology logo"'),
  ('alt="서울과학기술대학교 창업지원단 로고"', 'alt="SeoulTech Startup Support Foundation logo"'),
+ ('aria-label="POWERCRAFT 홈페이지"', 'aria-label="POWERCRAFT website"'),
+ ('alt="POWERCRAFT 로고"', 'alt="POWERCRAFT logo"'),
  ('<p>Location : 서울대학교 36동 212호, 자율로봇지능 연구실 (ARILab)<br>서울특별시 관악구 관악로 1</p>',
   '<p>Location : Room 212, Building 36, Seoul National University (ARIL)<br>1 Gwanak-ro, Gwanak-gu, Seoul, Korea</p>'),
  # language toggle + hreflang
