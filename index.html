@@ -346,6 +346,33 @@ section{padding:96px 0;}
 .m-team{font-family:var(--font-mono);font-size:12px;color:var(--smoke);}
 .m-task{font-size:14px;color:var(--ash);}
 
+/* ---------- media: editorial feature + motion clips ---------- */
+#media{padding-top:32px;}
+.media-feature{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+  overflow:hidden;background:var(--carbon);border:1px solid var(--border-inset);border-radius:16px;
+}
+.media-feature-img{min-height:420px;background:var(--graphite);}
+.media-feature-img img{width:100%;height:100%;object-fit:cover;}
+.media-feature-copy{padding:42px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+.media-source{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal-blue);}
+.media-feature-copy h3{margin-top:16px;font-size:clamp(25px,3vw,36px);line-height:1.25;letter-spacing:-.03em;}
+.media-feature-copy p{margin:18px 0 0;font-size:16px;line-height:1.75;color:var(--ash);}
+.media-link{margin-top:28px;padding:11px 18px;}
+.media-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px;}
+.media-video-card{overflow:hidden;background:var(--carbon);border:1px solid var(--border-inset);border-radius:16px;}
+.media-video-card video{display:block;width:100%;aspect-ratio:16/9;background:#000;}
+.media-video-copy{padding:18px 20px 20px;}
+.media-video-copy h3{font-size:18px;}
+.media-video-copy p{margin:7px 0 0;color:var(--smoke);font-size:14px;line-height:1.55;}
+@media (max-width:820px){
+  .media-feature{grid-template-columns:1fr;}
+  .media-feature-img{min-height:0;}
+  .media-feature-img img{height:auto;object-fit:contain;}
+  .media-feature-copy{padding:28px 24px 32px;}
+  .media-videos{grid-template-columns:1fr;}
+}
+
 /* ---------- positions ---------- */
 /* Recruiting scrolls up over the pinned hero video behind a frosted surface;
    the feather strip above it fades tint + blur in instead of a hard edge */
@@ -402,8 +429,11 @@ section{padding:96px 0;}
 .pos-head-glass .section-lede{margin-top:10px;}
 @media (max-width:700px){.pos-head-glass{padding:18px 20px;border-radius:16px;}}
 .pos-head-wrap{text-align:center;margin-bottom:32px;}
-.pos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.pos-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;}
+.pos-grid .card{grid-column:span 2;}
+.pos-grid .card:nth-child(4){grid-column:2 / span 2;}
 @media (max-width:860px){.pos-grid{grid-template-columns:1fr;}}
+@media (max-width:860px){.pos-grid .card,.pos-grid .card:nth-child(4){grid-column:auto;}}
 .pos-qty{
   display:inline-block;background:var(--iron);border:1px solid var(--border-inset);
   border-radius:59px;padding:8px 18px;font-family:var(--font-mono);font-size:14px;letter-spacing:0.05em;color:var(--signal-blue);
@@ -484,6 +514,7 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
       <a href="#roadmap">Roadmap</a>
       <a href="#buildlog">Build Log</a>
       <a href="#members">Members</a>
+      <a href="#media">Media</a>
       <a href="#contact">Contact</a>
     </div>
     <a class="nav-lang" href="en/">EN</a>
@@ -524,13 +555,13 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
     <div class="pos-grid">
       <div class="card">
         <div class="pos-qty">QTY : 1~2명</div>
-        <div class="pos-name">설계</div>
-        <div class="pos-desc">휴머노이드 외관 디자인 및 설계 - 마운트, 커버 등 하드웨어 인터페이스 포함</div>
-        <div class="pos-pref">요구 - 3D CAD 경험 (Fusion360 외)</div>
+        <div class="pos-name">상체 기구 설계</div>
+        <div class="pos-desc"><strong>Position 1</strong> - Humanoid arm, head 부품 설계, 해석 및 최적화<br><strong>Position 2</strong> - Humanoid 상체 내부 배선 및 전장 설계</div>
+        <div class="pos-pref">요구 - Microcontroller 활용 프로젝트 경험, 기구 및 어셈블리 단위 3D CAD 경험</div>
       </div>
       <div class="card">
         <div class="pos-qty">QTY : 1~3명</div>
-        <div class="pos-name">제작</div>
+        <div class="pos-name">디지털 제작</div>
         <div class="pos-desc">설계된 부품을 정밀 가공(CNC, 3D 프린팅)으로 구현하는 제조 엔지니어링</div>
         <div class="pos-pref">요구 - 3D 프린터, CNC 경험자, 2D / 3D 도면 작성에 관심</div>
       </div>
@@ -539,6 +570,18 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="pos-name">제어</div>
         <div class="pos-desc">모터 제어, 강화학습 기반 보행 제어, 시스템 아키텍처 설계</div>
         <div class="pos-pref">요구 - C++/Python, 강화학습 또는 로보틱스 제어에 관심</div>
+      </div>
+      <div class="card">
+        <div class="pos-qty">OPEN POSITION</div>
+        <div class="pos-name">Actuator 설계 및 제작</div>
+        <div class="pos-desc">준직접구동(QDD) 액츄에이터의 코일과 감속기 설계 및 제작</div>
+        <div class="pos-pref">요구 - PCB 제작 경험, BLDC 모터 및 FOC 컨트롤러 제작 또는 사용 경험, 기초 전기/전자 지식</div>
+      </div>
+      <div class="card">
+        <div class="pos-qty">OPEN POSITION</div>
+        <div class="pos-name">로봇 손 설계 및 제작</div>
+        <div class="pos-desc">오픈소스 로봇 손가락과 손을 분석하고, scratch부터 직접 설계 및 제작</div>
+        <div class="pos-pref">요구 - 경질/연질 소재, 텐던 또는 소형 액츄에이터 관련 경험</div>
       </div>
     </div>
 
@@ -720,6 +763,7 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
 
     <div class="card roster-card">
       <div class="roster-group">Current Members</div>
+      <div class="roster-group">Mech</div>
       <div class="member-row">
         <div><span class="m-name">신동엽</span><span class="m-status active">ACTIVE</span></div>
         <div class="m-team">PM, Mech Lead, Sim2Real Lead</div>
@@ -731,11 +775,26 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="m-task">전장 설계, 배선 및 전원 계통, 센서와 구동부 전기 연결 총괄</div>
       </div>
       <div class="member-row">
+        <div><span class="m-name">김연주</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">Wiring Design</div>
+        <div class="m-task">토르소 내부 내장 및 배선 설계, 제작</div>
+      </div>
+      <div class="member-row">
+        <div><span class="m-name">고주현</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">Concept Art, Design</div>
+        <div class="m-task">컨셉아트, 외형 디자인</div>
+      </div>
+      <div class="member-row">
+        <div><span class="m-name">이지양</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">Control</div>
+        <div class="m-task">제어 및 하드웨어 제작 자문</div>
+      </div>
+      <div class="roster-group">Control</div>
+      <div class="member-row">
         <div><span class="m-name">황찬희</span><span class="m-status active">ACTIVE</span></div>
         <div class="m-team">Control Lead</div>
         <div class="m-task">액추에이터 제어 및 기립과 보행 제어 알고리즘 개발</div>
       </div>
-
       <div class="member-row">
         <div><span class="m-name">노경록</span><span class="m-status active">ACTIVE</span></div>
         <div class="m-team">Control, Environment, Learning</div>
@@ -746,20 +805,27 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="m-team">Sim2Real</div>
         <div class="m-task">Sim2Real 자문, 리워드 튜닝</div>
       </div>
-
-      <div class="member-row">
-        <div><span class="m-name">고주현</span><span class="m-status active">ACTIVE</span></div>
-        <div class="m-team">Concept Art, Design</div>
-        <div class="m-task">컨셉아트, 외형 디자인</div>
-      </div>
-
       <div class="member-row">
         <div><span class="m-name">도영길</span><span class="m-status active">ACTIVE</span></div>
         <div class="m-team">Sim2Real</div>
         <div class="m-task">액추에이터 제어</div>
       </div>
-
-
+      <div class="roster-group">Navigation</div>
+      <div class="member-row">
+        <div><span class="m-name">한준택</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">3D Mapping</div>
+        <div class="m-task">현실 3D Mapping 및 분석</div>
+      </div>
+      <div class="member-row">
+        <div><span class="m-name">홍성민</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">Autonomous Navigation</div>
+        <div class="m-task">험지 주행 알고리즘 개발</div>
+      </div>
+      <div class="member-row">
+        <div><span class="m-name">공지윤</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">Perception</div>
+        <div class="m-task">센서 데이터 취득 및 주행 알고리즘 통합</div>
+      </div>
 
       <div class="roster-group">Past Members</div>
       <div class="member-row">
@@ -777,6 +843,46 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="m-team">Industrial Design</div>
         <div class="m-task">휴머노이드 외형 프로토타입, hull 디자인, 관절 위치와 형상 자문</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="section-head left">
+      <div class="section-eyebrow mono-label">NEWS &amp; MOTION</div>
+      <h2 class="heading-lg">Media</h2>
+    </div>
+
+    <article class="media-feature">
+      <a class="media-feature-img" href="https://gsep.snu.ac.kr/boards/notice/42079/detail/introduction/news/" target="_blank" rel="noopener">
+        <img src="assets/img/media_gsep_team.jpg" width="672" height="449" alt="서울대학교 교정에서 Huphy와 함께 촬영한 Human Pygmalion 팀">
+      </a>
+      <div class="media-feature-copy">
+        <div class="media-source">서울대학교 공학전문대학원 - 2026.10.08</div>
+        <h3>서울대에서 탄생한 사람을 닮은 휴머노이드, 공존을 꿈꾸다</h3>
+        <p>Human Pygmalion이 설계부터 제작, 제어까지 직접 완성한 풀사이즈 휴머노이드 Huphy의 개발 과정이 소개됐습니다. 서로 다른 전공의 팀원들이 175cm, 21자유도 로봇을 함께 만든 과정과, 실내를 넘어 험지와 산길까지 이동하는 로봇을 향한 다음 목표를 담았습니다.</p>
+        <a class="btn-pill btn-outline media-link" href="https://gsep.snu.ac.kr/boards/notice/42079/detail/introduction/news/" target="_blank" rel="noopener">기사 읽기 ↗</a>
+      </div>
+    </article>
+
+    <div class="media-videos">
+      <article class="media-video-card">
+        <video controls="controls" playsinline="" preload="metadata" poster="assets/video/media_walk_first_poster.jpg" src="assets/video/media_walk_first.mp4" aria-label="Huphy 첫 보행 영상"></video>
+        <div class="media-video-copy"><h3>First Walk</h3><p>Huphy의 첫 연속 보행 테스트</p></div>
+      </article>
+      <article class="media-video-card">
+        <video controls="controls" playsinline="" preload="metadata" poster="assets/video/media_walk_poster.jpg" src="assets/video/media_walk.mp4" aria-label="Huphy 보행 영상"></video>
+        <div class="media-video-copy"><h3>Walking</h3><p>보행 제어 개선 후 진행한 연속 주행 테스트</p></div>
+      </article>
+      <article class="media-video-card">
+        <video controls="controls" playsinline="" preload="metadata" poster="assets/video/media_squat_poster.jpg" src="assets/video/media_squat.mp4" aria-label="Huphy 스쿼트 동작 영상"></video>
+        <div class="media-video-copy"><h3>Squatting</h3><p>전신 균형을 유지하며 수행한 스쿼트 동작</p></div>
+      </article>
+      <article class="media-video-card">
+        <video controls="controls" playsinline="" preload="metadata" poster="assets/video/media_climb_poster.jpg" src="assets/video/media_climb.mp4" aria-label="Huphy 경사면 등판 영상"></video>
+        <div class="media-video-copy"><h3>Incline Climbing</h3><p>경사면에서 보행 안정성과 미끄러짐 확인을 위한 등반 테스트</p></div>
+      </article>
     </div>
   </div>
 </section>

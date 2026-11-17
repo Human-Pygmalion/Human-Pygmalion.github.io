@@ -346,6 +346,33 @@ section{padding:96px 0;}
 .m-team{font-family:var(--font-mono);font-size:12px;color:var(--smoke);}
 .m-task{font-size:14px;color:var(--ash);}
 
+/* ---------- media: editorial feature + motion clips ---------- */
+#media{padding-top:32px;}
+.media-feature{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+  overflow:hidden;background:var(--carbon);border:1px solid var(--border-inset);border-radius:16px;
+}
+.media-feature-img{min-height:420px;background:var(--graphite);}
+.media-feature-img img{width:100%;height:100%;object-fit:cover;}
+.media-feature-copy{padding:42px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+.media-source{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal-blue);}
+.media-feature-copy h3{margin-top:16px;font-size:clamp(25px,3vw,36px);line-height:1.25;letter-spacing:-.03em;}
+.media-feature-copy p{margin:18px 0 0;font-size:16px;line-height:1.75;color:var(--ash);}
+.media-link{margin-top:28px;padding:11px 18px;}
+.media-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px;}
+.media-video-card{overflow:hidden;background:var(--carbon);border:1px solid var(--border-inset);border-radius:16px;}
+.media-video-card video{display:block;width:100%;aspect-ratio:16/9;background:#000;}
+.media-video-copy{padding:18px 20px 20px;}
+.media-video-copy h3{font-size:18px;}
+.media-video-copy p{margin:7px 0 0;color:var(--smoke);font-size:14px;line-height:1.55;}
+@media (max-width:820px){
+  .media-feature{grid-template-columns:1fr;}
+  .media-feature-img{min-height:0;}
+  .media-feature-img img{height:auto;object-fit:contain;}
+  .media-feature-copy{padding:28px 24px 32px;}
+  .media-videos{grid-template-columns:1fr;}
+}
+
 /* ---------- positions ---------- */
 /* Recruiting scrolls up over the pinned hero video behind a frosted surface;
    the feather strip above it fades tint + blur in instead of a hard edge */
@@ -402,8 +429,11 @@ section{padding:96px 0;}
 .pos-head-glass .section-lede{margin-top:10px;}
 @media (max-width:700px){.pos-head-glass{padding:18px 20px;border-radius:16px;}}
 .pos-head-wrap{text-align:center;margin-bottom:32px;}
-.pos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.pos-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;}
+.pos-grid .card{grid-column:span 2;}
+.pos-grid .card:nth-child(4){grid-column:2 / span 2;}
 @media (max-width:860px){.pos-grid{grid-template-columns:1fr;}}
+@media (max-width:860px){.pos-grid .card,.pos-grid .card:nth-child(4){grid-column:auto;}}
 .pos-qty{
   display:inline-block;background:var(--iron);border:1px solid var(--border-inset);
   border-radius:59px;padding:8px 18px;font-family:var(--font-mono);font-size:14px;letter-spacing:0.05em;color:var(--signal-blue);
@@ -484,6 +514,7 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
       <a href="#roadmap">Roadmap</a>
       <a href="#buildlog">Build Log</a>
       <a href="#members">Members</a>
+      <a href="#media">Media</a>
       <a href="#contact">Contact</a>
     </div>
     <a class="nav-lang" href="../">KO</a>
@@ -524,13 +555,13 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
     <div class="pos-grid">
       <div class="card">
         <div class="pos-qty">OPENINGS : 1 to 2</div>
-        <div class="pos-name">Design</div>
-        <div class="pos-desc">Humanoid exterior design and mechanical design, including hardware interfaces such as mounts and covers</div>
-        <div class="pos-pref">REQUIRED - 3D CAD experience (Fusion 360 or similar)</div>
+        <div class="pos-name">Upper-body Mechanical Design</div>
+        <div class="pos-desc"><strong>Position 1</strong> - Design, analyze, and optimize humanoid arm and head components<br><strong>Position 2</strong> - Design upper-body internal wiring and electrical systems</div>
+        <div class="pos-pref">REQUIRED - Project experience using microcontrollers; component- and assembly-level 3D CAD experience</div>
       </div>
       <div class="card">
         <div class="pos-qty">OPENINGS : 1 to 3</div>
-        <div class="pos-name">Fabrication</div>
+        <div class="pos-name">Digital Fabrication</div>
         <div class="pos-desc">Manufacturing engineering: turning designed parts into precision-machined (CNC) and 3D-printed hardware</div>
         <div class="pos-pref">REQUIRED - 3D printing or CNC experience, interest in 2D / 3D drafting</div>
       </div>
@@ -539,6 +570,18 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="pos-name">Control</div>
         <div class="pos-desc">Motor control, reinforcement-learning-based locomotion control, system architecture design</div>
         <div class="pos-pref">REQUIRED - C++/Python, interest in reinforcement learning or robot control</div>
+      </div>
+      <div class="card">
+        <div class="pos-qty">OPEN POSITION</div>
+        <div class="pos-name">Actuator Design &amp; Build</div>
+        <div class="pos-desc">Design and build coils and reducers for quasi-direct-drive (QDD) actuators</div>
+        <div class="pos-pref">REQUIRED - PCB fabrication experience; experience building or using BLDC motors and FOC controllers; basic electrical and electronics knowledge</div>
+      </div>
+      <div class="card">
+        <div class="pos-qty">OPEN POSITION</div>
+        <div class="pos-name">Robot Hand Design &amp; Build</div>
+        <div class="pos-desc">Analyze open-source robot fingers and hands, then design and build one from scratch</div>
+        <div class="pos-pref">REQUIRED - Experience with rigid and flexible materials, tendons, or compact actuators</div>
       </div>
     </div>
 
@@ -720,6 +763,7 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
 
     <div class="card roster-card">
       <div class="roster-group">Current Members</div>
+      <div class="roster-group">Mech</div>
       <div class="member-row">
         <div><span class="m-name">Dongyeop Shin</span><span class="m-status active">ACTIVE</span></div>
         <div class="m-team">PM, Mech Lead, Sim2Real Lead</div>
@@ -731,11 +775,26 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="m-task">Electrical design, wiring and power systems, sensor and actuator electrical integration lead</div>
       </div>
       <div class="member-row">
+        <div><span class="m-name">Yeonju Kim</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">Wiring Design</div>
+        <div class="m-task">Torso internal packaging and wiring design and fabrication</div>
+      </div>
+      <div class="member-row">
+        <div><span class="m-name">Juhyun Ko</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">Concept Art, Design</div>
+        <div class="m-task">Concept art, exterior design</div>
+      </div>
+      <div class="member-row">
+        <div><span class="m-name">Jiyang Lee</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">Control</div>
+        <div class="m-task">Control and hardware fabrication advisor</div>
+      </div>
+      <div class="roster-group">Control</div>
+      <div class="member-row">
         <div><span class="m-name">Chanhee Hwang</span><span class="m-status active">ACTIVE</span></div>
         <div class="m-team">Control Lead</div>
         <div class="m-task">Actuator control, standing and walking control algorithms</div>
       </div>
-
       <div class="member-row">
         <div><span class="m-name">Kyungrok Noh</span><span class="m-status active">ACTIVE</span></div>
         <div class="m-team">Control, Environment, Learning</div>
@@ -746,20 +805,27 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="m-team">Sim2Real</div>
         <div class="m-task">Sim-to-real advising, reward tuning</div>
       </div>
-
-      <div class="member-row">
-        <div><span class="m-name">Juhyun Ko</span><span class="m-status active">ACTIVE</span></div>
-        <div class="m-team">Concept Art, Design</div>
-        <div class="m-task">Concept art, exterior design</div>
-      </div>
-
       <div class="member-row">
         <div><span class="m-name">Yeonggil Do</span><span class="m-status active">ACTIVE</span></div>
         <div class="m-team">Sim2Real</div>
         <div class="m-task">Actuator control</div>
       </div>
-
-
+      <div class="roster-group">Navigation</div>
+      <div class="member-row">
+        <div><span class="m-name">Juntaek Han</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">3D Mapping</div>
+        <div class="m-task">Real-world 3D mapping and analysis</div>
+      </div>
+      <div class="member-row">
+        <div><span class="m-name">Seongmin Hong</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">Autonomous Navigation</div>
+        <div class="m-task">Rough-terrain navigation algorithm development</div>
+      </div>
+      <div class="member-row">
+        <div><span class="m-name">Jiyoon Gong</span><span class="m-status active">ACTIVE</span></div>
+        <div class="m-team">Perception</div>
+        <div class="m-task">Sensor data acquisition and navigation algorithm integration</div>
+      </div>
 
       <div class="roster-group">Past Members</div>
       <div class="member-row">
@@ -777,6 +843,46 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="m-team">Industrial Design</div>
         <div class="m-task">Humanoid exterior prototype, hull design, advice on joint placement and form</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="section-head left">
+      <div class="section-eyebrow mono-label">NEWS &amp; MOTION</div>
+      <h2 class="heading-lg">Media</h2>
+    </div>
+
+    <article class="media-feature">
+      <a class="media-feature-img" href="https://gsep.snu.ac.kr/boards/notice/42079/detail/introduction/news/" target="_blank" rel="noopener">
+        <img src="../assets/img/media_gsep_team.jpg" width="672" height="449" alt="Human Pygmalion team with Huphy on the Seoul National University campus">
+      </a>
+      <div class="media-feature-copy">
+        <div class="media-source">Graduate School of Engineering Practice, SNU - 2026.10.08</div>
+        <h3>A Human-like Humanoid Born at SNU Dreams of Coexistence</h3>
+        <p>The story follows Human Pygmalion as the team designed, built, and controlled the full-size humanoid Huphy from the ground up. It covers how members from different disciplines built a 175 cm, 21-DoF robot together, and their next goal: taking it beyond the lab onto rough terrain and mountain trails.</p>
+        <a class="btn-pill btn-outline media-link" href="https://gsep.snu.ac.kr/boards/notice/42079/detail/introduction/news/" target="_blank" rel="noopener">Read the article ↗</a>
+      </div>
+    </article>
+
+    <div class="media-videos">
+      <article class="media-video-card">
+        <video controls="controls" playsinline="" preload="metadata" poster="../assets/video/media_walk_first_poster.jpg" src="../assets/video/media_walk_first.mp4" aria-label="Huphy first walking video"></video>
+        <div class="media-video-copy"><h3>First Walk</h3><p>Huphy's first continuous walking test</p></div>
+      </article>
+      <article class="media-video-card">
+        <video controls="controls" playsinline="" preload="metadata" poster="../assets/video/media_walk_poster.jpg" src="../assets/video/media_walk.mp4" aria-label="Huphy walking video"></video>
+        <div class="media-video-copy"><h3>Walking</h3><p>Continuous walking after improvements to the locomotion controller</p></div>
+      </article>
+      <article class="media-video-card">
+        <video controls="controls" playsinline="" preload="metadata" poster="../assets/video/media_squat_poster.jpg" src="../assets/video/media_squat.mp4" aria-label="Huphy squatting video"></video>
+        <div class="media-video-copy"><h3>Squatting</h3><p>A squatting motion while maintaining full-body balance</p></div>
+      </article>
+      <article class="media-video-card">
+        <video controls="controls" playsinline="" preload="metadata" poster="../assets/video/media_climb_poster.jpg" src="../assets/video/media_climb.mp4" aria-label="Huphy incline climbing video"></video>
+        <div class="media-video-copy"><h3>Incline Climbing</h3><p>A climbing test to check walking stability and slipping on an incline</p></div>
+      </article>
     </div>
   </div>
 </section>
