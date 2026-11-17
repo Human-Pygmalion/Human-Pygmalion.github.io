@@ -99,7 +99,7 @@ T = [
  ('data-caption="04 : 가공 &amp; 조립 진행" aria-label="확대 보기: 가공 및 조립 진행"', 'data-caption="04 : machining &amp; assembly in progress" aria-label="Enlarge: machining and assembly in progress"'),
  ('alt="부품 가공 및 조립 진행 과정 4컷"', 'alt="Four shots of parts being machined and assembled"'),
  ('<span class="feat-idx">04</span>가공 &amp; 조립 진행', '<span class="feat-idx">04</span>Machining &amp; assembly in progress'),
- ('aria-label="이미지 확대 보기"', 'aria-label="Image viewer"'), ('aria-label="닫기"', 'aria-label="Close"'),
+ ('aria-label="미디어 확대 보기"', 'aria-label="Media viewer"'), ('aria-label="닫기"', 'aria-label="Close"'),
  # members
  ('<span class="m-name">신동엽</span>', '<span class="m-name">Dongyeop Shin</span>'),
  ('기구 H/W 설계, Policy 학습, 부품 제작 총괄', 'Mechanical hardware design, policy training, parts fabrication lead'),

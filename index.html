@@ -316,6 +316,8 @@ section{padding:96px 0;}
 }
 .lightbox[hidden]{display:none;}
 .lightbox-img{max-width:min(92vw,1100px);max-height:78vh;width:auto;height:auto;border-radius:8px;display:block;}
+.lightbox-video{max-width:min(92vw,1280px);max-height:78vh;width:auto;height:auto;border-radius:8px;background:#000;display:block;}
+.lightbox-img[hidden],.lightbox-video[hidden]{display:none;}
 .lightbox-caption{font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.02em;color:var(--ash);text-align:center;max-width:640px;}
 .lightbox-close{
   position:absolute;top:20px;right:24px;
@@ -361,7 +363,8 @@ section{padding:96px 0;}
 .media-link{margin-top:28px;padding:11px 18px;}
 .media-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px;}
 .media-video-card{overflow:hidden;background:var(--carbon);border:1px solid var(--border-inset);border-radius:16px;}
-.media-video-card video{display:block;width:100%;aspect-ratio:16/9;background:#000;}
+.media-video-card video{display:block;width:100%;aspect-ratio:16/9;background:#000;cursor:zoom-in;}
+.media-video-card video:focus-visible{outline:2px solid var(--signal-blue);outline-offset:-4px;}
 .media-video-copy{padding:18px 20px 20px;}
 .media-video-copy h3{font-size:18px;}
 .media-video-copy p{margin:7px 0 0;color:var(--smoke);font-size:14px;line-height:1.55;}
@@ -748,9 +751,10 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
   </div>
 </section>
 
-<div class="lightbox" id="lightbox" hidden="" role="dialog" aria-modal="true" aria-label="이미지 확대 보기">
+<div class="lightbox" id="lightbox" hidden="" role="dialog" aria-modal="true" aria-label="미디어 확대 보기">
   <button class="lightbox-close" id="lightbox-close" aria-label="닫기">✕</button>
   <img class="lightbox-img" id="lightbox-img" src="" alt="">
+  <video class="lightbox-video" id="lightbox-video" controls="controls" playsinline="" hidden=""></video>
   <div class="lightbox-caption" id="lightbox-caption"></div>
 </div>
 
@@ -868,19 +872,19 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
 
     <div class="media-videos">
       <article class="media-video-card">
-        <video controls="controls" playsinline="" preload="metadata" poster="assets/video/media_walk_first_poster.jpg" src="assets/video/media_walk_first.mp4" aria-label="Huphy 첫 보행 영상"></video>
+        <video class="media-hover-video" muted="muted" loop="" playsinline="" preload="metadata" poster="assets/video/media_walk_first_poster.jpg" src="assets/video/media_walk_first.mp4" aria-label="Huphy 첫 보행 영상" role="button" tabindex="0"></video>
         <div class="media-video-copy"><h3>First Walk</h3><p>Huphy의 첫 연속 보행 테스트</p></div>
       </article>
       <article class="media-video-card">
-        <video controls="controls" playsinline="" preload="metadata" poster="assets/video/media_walk_poster.jpg" src="assets/video/media_walk.mp4" aria-label="Huphy 보행 영상"></video>
+        <video class="media-hover-video" muted="muted" loop="" playsinline="" preload="metadata" poster="assets/video/media_walk_poster.jpg" src="assets/video/media_walk.mp4" aria-label="Huphy 보행 영상" role="button" tabindex="0"></video>
         <div class="media-video-copy"><h3>Walking</h3><p>보행 제어 개선 후 진행한 연속 주행 테스트</p></div>
       </article>
       <article class="media-video-card">
-        <video controls="controls" playsinline="" preload="metadata" poster="assets/video/media_squat_poster.jpg" src="assets/video/media_squat.mp4" aria-label="Huphy 스쿼트 동작 영상"></video>
+        <video class="media-hover-video" muted="muted" loop="" playsinline="" preload="metadata" poster="assets/video/media_squat_poster.jpg" src="assets/video/media_squat.mp4" aria-label="Huphy 스쿼트 동작 영상" role="button" tabindex="0"></video>
         <div class="media-video-copy"><h3>Squatting</h3><p>전신 균형을 유지하며 수행한 스쿼트 동작</p></div>
       </article>
       <article class="media-video-card">
-        <video controls="controls" playsinline="" preload="metadata" poster="assets/video/media_climb_poster.jpg" src="assets/video/media_climb.mp4" aria-label="Huphy 경사면 등판 영상"></video>
+        <video class="media-hover-video" muted="muted" loop="" playsinline="" preload="metadata" poster="assets/video/media_climb_poster.jpg" src="assets/video/media_climb.mp4" aria-label="Huphy 경사면 등판 영상" role="button" tabindex="0"></video>
         <div class="media-video-copy"><h3>Incline Climbing</h3><p>경사면에서 보행 안정성과 미끄러짐 확인을 위한 등반 테스트</p></div>
       </article>
     </div>
@@ -963,29 +967,57 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
     });
   })();
 
-  // Gallery lightbox: click a mosaic thumbnail to see it uncropped and
-  // full-size. Vanilla JS, no library -- closes on backdrop click, the
-  // close button, or Escape, and restores scroll/focus on exit.
+  // Shared image/video lightbox. Media clips preview on hover and open
+  // as a large controlled player on click or keyboard activation.
   (function(){
     var lightbox = document.getElementById('lightbox');
     var lbImg = document.getElementById('lightbox-img');
+    var lbVideo = document.getElementById('lightbox-video');
     var lbCaption = document.getElementById('lightbox-caption');
     var closeBtn = document.getElementById('lightbox-close');
-    if(!lightbox || !lbImg) return;
+    if(!lightbox || !lbImg || !lbVideo) return;
     var lastFocused = null;
 
-    function open(btn){
-      var img = btn.querySelector('img');
-      if(!img) return;
-      lastFocused = btn;
-      lbImg.src = img.src;
-      lbImg.alt = img.alt || '';
-      lbCaption.textContent = btn.getAttribute('data-caption') || '';
+    function show(){
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
       closeBtn.focus();
     }
+    function openImage(btn){
+      var img = btn.querySelector('img');
+      if(!img) return;
+      lastFocused = btn;
+      lbVideo.hidden = true;
+      lbImg.hidden = false;
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || '';
+      lbCaption.textContent = btn.getAttribute('data-caption') || '';
+      show();
+    }
+    function openVideo(video){
+      var card = video.closest('.media-video-card');
+      var title = card && card.querySelector('h3');
+      var startAt = video.currentTime || 0;
+      lastFocused = video;
+      video.pause();
+      lbImg.hidden = true;
+      lbVideo.hidden = false;
+      lbVideo.muted = true;
+      lbVideo.poster = video.poster || '';
+      lbVideo.src = video.currentSrc || video.src;
+      lbCaption.textContent = title ? title.textContent : '';
+      lbVideo.addEventListener('loadedmetadata', function(){
+        if(startAt < lbVideo.duration) lbVideo.currentTime = startAt;
+        lbVideo.play().catch(function(){});
+      }, {once:true});
+      show();
+    }
     function close(){
+      lbVideo.pause();
+      lbVideo.removeAttribute('src');
+      lbVideo.load();
+      lbVideo.hidden = true;
+      lbImg.hidden = false;
       lightbox.hidden = true;
       lbImg.src = '';
       document.body.style.overflow = '';
@@ -993,7 +1025,24 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
     }
 
     document.querySelectorAll('.mosaic-btn').forEach(function(btn){
-      btn.addEventListener('click', function(){ open(btn); });
+      btn.addEventListener('click', function(){ openImage(btn); });
+    });
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.media-hover-video').forEach(function(video){
+      if(!reduceMotion){
+        video.addEventListener('mouseenter', function(){
+          video.muted = true;
+          video.play().catch(function(){});
+        });
+        video.addEventListener('mouseleave', function(){ video.pause(); });
+      }
+      video.addEventListener('click', function(){ openVideo(video); });
+      video.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          openVideo(video);
+        }
+      });
     });
     closeBtn.addEventListener('click', close);
     lightbox.addEventListener('click', function(e){
