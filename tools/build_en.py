@@ -197,7 +197,6 @@ T = [
  ('title="보행 분석 영상"', 'title="Gait analysis video"'),
  ('<p>실물 보행과 시뮬레이션을 같은 명령으로 비교</p>', '<p>The real robot and the simulation walking on the same commands</p>'),
  # footer
- ('<div class="foot-col-label">지도교수</div>', '<div class="foot-col-label">Faculty Advisor</div>'),
  ('aria-label="Autonomous Robot Intelligence Lab 홈페이지"', 'aria-label="Autonomous Robot Intelligence Lab website"'),
  ('alt="ARIL 로고"', 'alt="ARIL logo"'),
  ('aria-label="서울대학교 RISE 사업단 홈페이지"', 'aria-label="Seoul National University RISE program website"'),
