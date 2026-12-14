@@ -293,6 +293,13 @@ section{padding:96px 0;}
 }
 .mosaic-item .feat-idx{font-family:var(--font-mono);font-size:11px;color:var(--signal-blue);margin-right:8px;}
 
+/* numbered gallery: justified rows. --r is width/height, so every photo in
+   a row gets the same height, nothing is cropped and the numbers read in order */
+.jrows{--row:240px;display:flex;flex-wrap:wrap;gap:16px;}
+.jrows .mosaic-item{flex:var(--r) 1 calc(var(--r) * var(--row));min-width:0;margin:0;}
+.jrows::after{content:'';flex:99 1 0;}
+@media (max-width:640px){.jrows{--row:130px;gap:10px;}}
+
 /* ---------- gallery: show-more disclosure ---------- */
 .gallery-more{margin-top:28px;}
 .gallery-more summary{
@@ -307,14 +314,13 @@ section{padding:96px 0;}
 .gallery-more[open] summary .chevron{transform:rotate(180deg);}
 .gallery-more .mosaic-frame{margin-top:20px;}
 
-.demo-row{display:flex;gap:16px;align-items:flex-start;}
+/* one landscape clip on top, the two portrait clips side by side under it */
+.demo-row{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:24px 16px;}
 .demo-row figure{margin:0;min-width:0;}
-.demo-wide{flex:1.7778 1 0;}
-.demo-tall{flex:.5625 1 0;}
-.demo-row iframe,.demo-row video{display:block;width:100%;border:0;border-radius:12px;background:var(--obsidian);aspect-ratio:16/9;}
-.demo-tall iframe{aspect-ratio:9/16;}
+.demo-wide{grid-column:1/-1;justify-self:center;width:min(960px,calc(100vw - 40px));}
+.demo-row iframe,.demo-row video{display:block;width:100%;height:auto;border:0;border-radius:12px;background:var(--obsidian);aspect-ratio:9/16;object-fit:cover;}
+.demo-wide iframe{aspect-ratio:16/9;}
 .demo-row figcaption{margin-top:10px;font-size:13.5px;color:var(--ash);}
-@media (max-width:760px){.demo-row{flex-direction:column;align-items:center;}.demo-row figure{flex:none;width:100%;}.demo-row .demo-tall{max-width:320px;}}
 
 /* ---------- lightbox ---------- */
 .lightbox{
@@ -655,15 +661,15 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
     </div>
     <div class="demo-row">
       <figure class="demo-wide">
-        <iframe src="https://www.youtube-nocookie.com/embed/9wkIlZruQnk" title="보행 테스트 영상, 실물과 시뮬 비교" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe src="https://www.youtube-nocookie.com/embed/9wkIlZruQnk?enablejsapi=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;loop=1&amp;playlist=9wkIlZruQnk" title="보행 테스트 영상, 실물과 시뮬 비교" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         <figcaption>보행 테스트, 실물과 시뮬</figcaption>
       </figure>
       <figure class="demo-tall">
-        <iframe src="https://www.youtube-nocookie.com/embed/wec5eO1BReo" title="Huphy 1.0 보행 테스트 영상" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe src="https://www.youtube-nocookie.com/embed/wec5eO1BReo?enablejsapi=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;loop=1&amp;playlist=wec5eO1BReo" title="Huphy 1.0 보행 테스트 영상" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         <figcaption>보행 테스트</figcaption>
       </figure>
-      <figure class="demo-wide">
-        <video class="autoplay-video" width="1280" height="720" src="assets/video/leg_motion_test.mp4" poster="assets/img/leg_motion_poster.jpg" muted="muted" loop="" playsinline="" controls="controls" preload="metadata" aria-label="다리 구동 테스트 동작 영상"></video>
+      <figure class="demo-tall">
+        <video class="demo-video" width="1280" height="720" src="assets/video/leg_motion_test.mp4" poster="assets/img/leg_motion_poster.jpg" muted="muted" loop="" playsinline="" controls="controls" preload="metadata" aria-label="다리 구동 테스트 동작 영상"></video>
         <figcaption>다리 구동 테스트</figcaption>
       </figure>
     </div>
@@ -748,110 +754,110 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
     <details class="gallery-more">
       <summary>Gallery <span class="chevron">▾</span></summary>
       <div class="mosaic-frame">
-        <div class="mosaic">
-        <figure class="mosaic-item">
+        <div class="jrows">
+        <figure class="mosaic-item" style="--r:1.718">
             <button class="mosaic-btn" data-caption="01 : CAD - 하체 설계도면" aria-label="확대 보기: CAD - 하체 설계도면">
               <img src="assets/img/cad_leg_sections.jpg" width="1800" height="1048" alt="하체 CAD 설계도면, 인체 오버레이와 관절별 상세" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">01</span>CAD - 하체 설계도면</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:1.775">
             <button class="mosaic-btn" data-caption="02 : 사람 외형 → 강화학습 → 프로토타입 → 하드웨어 설계 → Huphy 1.0" aria-label="확대 보기: 사람 외형에서 Huphy 1.0까지의 개발 과정">
               <img src="assets/img/design_pipeline.jpg" width="1800" height="1014" alt="사람 외형, 강화학습, 프로토타입, 하드웨어 설계, Huphy 1.0 배포까지의 개발 과정 5단계" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">02</span>사람 외형 → 강화학습 → 프로토타입 → 하드웨어 설계 → Huphy 1.0</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:1.775">
             <button class="mosaic-btn" data-caption="03 : 하체 조립 완료" aria-label="확대 보기: 하체 조립 완료">
               <img src="assets/img/lowerbody_three_views.jpg" width="1800" height="1014" alt="Huphy 1.0 하체 조립 완료, 세 각도" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">03</span>하체 조립 완료</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:1.789">
             <button class="mosaic-btn" data-caption="04 : 가공 &amp; 조립 진행" aria-label="확대 보기: 가공 및 조립 진행">
               <img src="assets/img/fab_assembly_progress.jpg" width="1800" height="1006" alt="부품 가공 및 조립 진행 과정 4컷" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">04</span>가공 &amp; 조립 진행</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:0.750">
             <button class="mosaic-btn" data-caption="05 : 종아리 구동부와 배선" aria-label="확대 보기: 종아리 구동부와 배선">
               <img src="assets/img/log_20261109_181329.jpg" width="1200" height="1600" alt="종아리의 발목 모터 두 개와 케이블 배선" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">05</span>종아리 구동부와 배선</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:1.333">
             <button class="mosaic-btn" data-caption="06 : 골반 구동부" aria-label="확대 보기: 골반 구동부">
               <img src="assets/img/log_20261109_181338.jpg" width="1600" height="1200" alt="매달린 골반부의 액추에이터 근접 사진" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">06</span>골반 구동부</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:1.333">
             <button class="mosaic-btn" data-caption="07 : 발목 링크 구조" aria-label="확대 보기: 발목 링크 구조">
               <img src="assets/img/log_20261109_181343.jpg" width="1600" height="1200" alt="좌우 발목을 구동하는 링크 뒷모습" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">07</span>발목 링크 구조</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:1.333">
             <button class="mosaic-btn" data-caption="08 : 드릴 가공" aria-label="확대 보기: 드릴 가공">
               <img src="assets/img/log_20261116_123637.jpg" width="1600" height="1200" alt="드릴 프레스로 금속판에 구멍을 뚫는 모습" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">08</span>드릴 가공</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:0.750">
             <button class="mosaic-btn" data-caption="09 : 상체 프레임 조립" aria-label="확대 보기: 상체 프레임 조립">
               <img src="assets/img/log_20261125_151942.jpg" width="1200" height="1600" alt="상체 프레임을 올리고 의자에 앉힌 로봇" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">09</span>상체 프레임 조립</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:0.750">
             <button class="mosaic-btn" data-caption="10 : 팀 조립 작업" aria-label="확대 보기: 팀 조립 작업">
               <img src="assets/img/log_20261126_132749.jpg" width="1200" height="1600" alt="팀원 두 명이 매달린 로봇을 조립하는 모습" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">10</span>팀 조립 작업</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:1.333">
             <button class="mosaic-btn" data-caption="11 : 전장 배선 작업" aria-label="확대 보기: 전장 배선 작업">
               <img src="assets/img/log_20261202_191433.jpg" width="1600" height="1200" alt="팀원이 전선 작업을 하고 뒤에 로봇이 매달린 작업실" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">11</span>전장 배선 작업</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:1.333">
             <button class="mosaic-btn" data-caption="12 : 부품 손가공" aria-label="확대 보기: 부품 손가공">
               <img src="assets/img/log_20261204_143853.jpg" width="1600" height="1200" alt="도면을 붙인 판재를 바이스에 고정한 작업대" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">12</span>부품 손가공</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:0.750">
             <button class="mosaic-btn" data-caption="13 : 상체 전장부" aria-label="확대 보기: 상체 전장부">
               <img src="assets/img/log_20261209_211432.jpg" width="1200" height="1600" alt="상체 프레임 안의 전장 부품과 배선, 위쪽 방열판" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">13</span>상체 전장부</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:0.750">
             <button class="mosaic-btn" data-caption="14 : 비상정지 스위치와 배선" aria-label="확대 보기: 비상정지 스위치와 배선">
               <img src="assets/img/log_20261209_211442.jpg" width="1200" height="1600" alt="비상정지 스위치가 달린 상체 프레임 배선" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">14</span>비상정지 스위치와 배선</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:0.750">
             <button class="mosaic-btn" data-caption="15 : Unitree G1과 크기 비교" aria-label="확대 보기: Unitree G1과 크기 비교">
               <img src="assets/img/log_20261209_232442.jpg" width="1200" height="1600" alt="나란히 매달린 Huphy 1.0과 Unitree G1" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">15</span>Unitree G1과 크기 비교</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:1.333">
             <button class="mosaic-btn" data-caption="16 : 토르소, 하체 분해 조립" aria-label="확대 보기: 토르소, 하체 분해 조립">
               <img src="assets/img/log_20261209_234711.jpg" width="1600" height="1200" alt="토르소와 하체를 분리해 조립하는 작업 현장" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">16</span>토르소, 하체 분해 조립</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:0.750">
             <button class="mosaic-btn" data-caption="17 : 전신 조립 측면" aria-label="확대 보기: 전신 조립 측면">
               <img src="assets/img/log_20261211_172429.jpg" width="1200" height="1600" alt="전장을 얹고 매달린 로봇 측면" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">17</span>전신 조립 측면</figcaption>
           </figure>
-        <figure class="mosaic-item">
+        <figure class="mosaic-item" style="--r:0.750">
             <button class="mosaic-btn" data-caption="18 : 전장 장착 후 전신" aria-label="확대 보기: 전장 장착 후 전신">
               <img src="assets/img/log_20261211_180043.jpg" width="1200" height="1600" alt="전장을 얹고 의자에 앉힌 로봇" loading="lazy">
             </button>
@@ -1047,6 +1053,32 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
     if(reduce) return;
     document.querySelectorAll('.autoplay-video').forEach(function(v){
       v.play().catch(function(){ /* autoplay blocked; poster frame + controls remain */ });
+    });
+  })();
+
+  // Demo clips play while the pointer is on them, including when scrolling
+  // brings one under a still pointer. Without a pointer, play what is visible.
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var canHover = window.matchMedia('(hover: hover)').matches;
+    document.querySelectorAll('#demo figure').forEach(function(fig){
+      var frame = fig.querySelector('iframe'), video = fig.querySelector('video'), want = false;
+      function apply(){
+        if(video){
+          if(want){ video.muted = true; video.play().catch(function(){}); } else video.pause();
+        } else {
+          frame.contentWindow.postMessage(JSON.stringify({event:'command', func: want ? 'playVideo' : 'pauseVideo', args: []}), 'https://www.youtube-nocookie.com');
+        }
+      }
+      function set(on){ if(on !== want){ want = on; apply(); } }
+      // the player may still be loading when first asked
+      if(frame) frame.addEventListener('load', function(){ if(want){ apply(); setTimeout(apply, 1000); } });
+      if(canHover){
+        fig.addEventListener('mouseenter', function(){ set(true); });
+        fig.addEventListener('mouseleave', function(){ set(false); });
+      } else {
+        new IntersectionObserver(function(es){ set(es[es.length - 1].intersectionRatio >= 0.6); }, {threshold: [0, 0.6]}).observe(fig);
+      }
     });
   })();
 
