@@ -482,6 +482,8 @@ section{padding:96px 0;}
 footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
 .foot-row{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;}
 .foot-right{text-align:right;justify-self:end;}
+/* contact stays level with the lab card, the advisor card sits at the bottom */
+.foot-side{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:16px;}
 .foot-panel{
   background:var(--graphite);border:1px solid var(--border-inset);border-radius:12px;
   padding:18px 22px;
@@ -525,7 +527,7 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
   box-sizing:content-box;display:block;width:220px;max-width:100%;height:auto;
   padding:14px 18px;border-radius:12px;background:var(--paper);
 }
-@media (max-width:760px){.foot-right{text-align:left;justify-self:stretch;}}
+@media (max-width:760px){.foot-right{text-align:left;justify-self:stretch;align-items:stretch;}}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
@@ -1038,10 +1040,16 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
           <a href="https://robopwr.com/" target="_blank" rel="noopener" aria-label="POWERCRAFT website"><img class="org-powercraft" src="../assets/img/powercraft.png" alt="POWERCRAFT logo" width="1071" height="333"></a>
         </div>
       </div>
-      <div class="foot-col foot-panel foot-right">
+      <div class="foot-side foot-right">
+      <div class="foot-col foot-panel">
         <div class="foot-col-label">Contact</div>
         <p>E-mail : <a href="mailto:dongyub39@snu.ac.kr">dongyub39@snu.ac.kr</a></p>
         <p>Location : Room 212, Building 36, Seoul National University (ARIL)<br>1 Gwanak-ro, Gwanak-gu, Seoul, Korea</p>
+      </div>
+      <div class="foot-col foot-panel">
+        <div class="foot-col-label">Faculty Advisor</div>
+        <p><a href="https://aril.snu.ac.kr/director" target="_blank" rel="noopener">Seong-Woo Kim ↗</a></p>
+      </div>
       </div>
     </div>
     <div class="foot-bottom">
