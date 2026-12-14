@@ -314,10 +314,11 @@ section{padding:96px 0;}
 .gallery-more[open] summary .chevron{transform:rotate(180deg);}
 .gallery-more .mosaic-frame{margin-top:20px;}
 
-/* one landscape clip on top, the two portrait clips side by side under it */
-.demo-row{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:24px 16px;}
+/* column widths follow the aspect ratios (16:9, 9:16, 9:16), so all three
+   clips share one height; on phones the two portraits sit under the wide one */
+.demo-row{display:grid;grid-template-columns:1.7778fr .5625fr .5625fr;gap:16px;align-items:start;}
 .demo-row figure{margin:0;min-width:0;}
-.demo-wide{grid-column:1/-1;justify-self:center;width:min(960px,calc(100vw - 40px));}
+@media (max-width:760px){.demo-row{grid-template-columns:1fr 1fr;}.demo-wide{grid-column:1/-1;}}
 .demo-row iframe,.demo-row video{display:block;width:100%;height:auto;border:0;border-radius:12px;background:var(--obsidian);aspect-ratio:9/16;object-fit:cover;}
 .demo-wide iframe{aspect-ratio:16/9;}
 .demo-row figcaption{margin-top:10px;font-size:13.5px;color:var(--ash);}
