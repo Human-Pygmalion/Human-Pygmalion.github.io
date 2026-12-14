@@ -197,6 +197,8 @@ T = [
  ('title="보행 분석 영상"', 'title="Gait analysis video"'),
  ('<p>실물 보행과 시뮬레이션을 같은 명령으로 비교</p>', '<p>The real robot and the simulation walking on the same commands</p>'),
  # footer
+ ('<p class="foot-note">방문 통계(방문 시각, 머문 시간, 지역)를 Umami로 수집하며 쿠키는 쓰지 않습니다.</p>',
+  '<p class="foot-note">Visit statistics (time, duration, region) are collected with Umami. No cookies are used.</p>'),
  ('aria-label="Autonomous Robot Intelligence Lab 홈페이지"', 'aria-label="Autonomous Robot Intelligence Lab website"'),
  ('alt="ARIL 로고"', 'alt="ARIL logo"'),
  ('aria-label="서울대학교 RISE 사업단 홈페이지"', 'aria-label="Seoul National University RISE program website"'),

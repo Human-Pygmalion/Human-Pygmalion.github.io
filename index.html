@@ -503,6 +503,8 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
   font-family:var(--font-mono);font-size:11px;color:var(--fog);
 }
 
+.foot-note{margin:10px 0 0;font-size:11px;color:var(--fog);}
+
 /* business card: lab logo + name + address, sits under the project mark */
 .foot-card{
   display:inline-flex;align-items:center;gap:18px;
@@ -531,6 +533,14 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="2bfa9aff-b6b9-44ea-817d-49d7c9342c5e" data-domains="human-pygmalion.github.io"></script>
+<script>
+  // Visit length is the gap between first and last event, so a one-page site
+  // needs one more event when the visitor leaves.
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'hidden' && window.umami) umami.track('leave');
+  });
+</script>
 </head>
 <body>
 
@@ -1056,6 +1066,7 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
       <span>© 2026 HUMAN PYGMALION - SEOUL NATIONAL UNIVERSITY</span>
       <span>MIN D( HUMAN, HUMANOID )</span>
     </div>
+    <p class="foot-note">방문 통계(방문 시각, 머문 시간, 지역)를 Umami로 수집하며 쿠키는 쓰지 않습니다.</p>
   </div>
 </footer>
 
