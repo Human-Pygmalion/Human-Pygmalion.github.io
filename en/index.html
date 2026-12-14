@@ -307,6 +307,15 @@ section{padding:96px 0;}
 .gallery-more[open] summary .chevron{transform:rotate(180deg);}
 .gallery-more .mosaic-frame{margin-top:20px;}
 
+.demo-row{display:flex;gap:16px;align-items:flex-start;}
+.demo-row figure{margin:0;min-width:0;}
+.demo-wide{flex:1.7778 1 0;}
+.demo-tall{flex:.5625 1 0;}
+.demo-row iframe,.demo-row video{display:block;width:100%;border:0;border-radius:12px;background:var(--obsidian);aspect-ratio:16/9;}
+.demo-tall iframe{aspect-ratio:9/16;}
+.demo-row figcaption{margin-top:10px;font-size:13.5px;color:var(--ash);}
+@media (max-width:760px){.demo-row{flex-direction:column;align-items:center;}.demo-row figure{flex:none;width:100%;}.demo-row .demo-tall{max-width:320px;}}
+
 /* ---------- lightbox ---------- */
 .lightbox{
   position:fixed;inset:0;z-index:200;
@@ -515,6 +524,7 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
     <div class="nav-links">
       <a href="#positions">Recruiting</a>
       <a href="#roadmap">Roadmap</a>
+      <a href="#demo">Demo</a>
       <a href="#buildlog">Build Log</a>
       <a href="#members">Members</a>
       <a href="#media">Media</a>
@@ -638,6 +648,28 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
   </div>
 </section>
 
+<section id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="heading-lg">Demo</h2>
+    </div>
+    <div class="demo-row">
+      <figure class="demo-wide">
+        <iframe src="https://www.youtube-nocookie.com/embed/9wkIlZruQnk" title="Walking test video, real robot and simulation" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <figcaption>Walking test, real and sim</figcaption>
+      </figure>
+      <figure class="demo-tall">
+        <iframe src="https://www.youtube-nocookie.com/embed/wec5eO1BReo" title="Huphy 1.0 walking test video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <figcaption>Walking test</figcaption>
+      </figure>
+      <figure class="demo-wide">
+        <video class="autoplay-video" width="1280" height="720" src="../assets/video/leg_motion_test.mp4" poster="../assets/img/leg_motion_poster.jpg" muted="muted" loop="" playsinline="" controls="controls" preload="metadata" aria-label="Leg actuation test video"></video>
+        <figcaption>Leg actuation test</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section id="buildlog">
   <div class="wrap">
     <div class="section-head">
@@ -693,10 +725,6 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
           <figcaption><span class="feat-idx">FAB</span>In the shop - precision machining</figcaption>
         </figure>
         <figure class="mosaic-item">
-          <video class="autoplay-video" width="1280" height="720" src="../assets/video/leg_motion_test.mp4" poster="../assets/img/leg_motion_poster.jpg" muted="muted" loop="" playsinline="" controls="controls" preload="metadata" aria-label="Leg actuation test video"></video>
-          <figcaption><span class="feat-idx">MOTION</span>Motion - leg actuation test</figcaption>
-        </figure>
-        <figure class="mosaic-item">
           <button class="mosaic-btn" data-caption="CONTROL : lower-body standing control" aria-label="Enlarge: lower-body standing control">
             <img src="../assets/img/control_standing.jpg" width="1800" height="610" alt="Three stages of lower-body standing control with pose overlays" loading="lazy">
           </button>
@@ -744,6 +772,90 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
               <img src="../assets/img/fab_assembly_progress.jpg" width="1800" height="1006" alt="Four shots of parts being machined and assembled" loading="lazy">
             </button>
             <figcaption><span class="feat-idx">04</span>Machining &amp; assembly in progress</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="05 : Shank actuators and cabling" aria-label="Enlarge: Shank actuators and cabling">
+              <img src="../assets/img/log_20261109_181329.jpg" width="1200" height="1600" alt="The two ankle motors on the shank with their cables" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">05</span>Shank actuators and cabling</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="06 : Pelvis actuators" aria-label="Enlarge: Pelvis actuators">
+              <img src="../assets/img/log_20261109_181338.jpg" width="1600" height="1200" alt="Close-up of the actuators in the suspended pelvis" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">06</span>Pelvis actuators</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="07 : Ankle linkage" aria-label="Enlarge: Ankle linkage">
+              <img src="../assets/img/log_20261109_181343.jpg" width="1600" height="1200" alt="Rear view of the linkages driving both ankles" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">07</span>Ankle linkage</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="08 : Drilling" aria-label="Enlarge: Drilling">
+              <img src="../assets/img/log_20261116_123637.jpg" width="1600" height="1200" alt="Drilling holes in a metal plate on a drill press" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">08</span>Drilling</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="09 : Torso frame assembly" aria-label="Enlarge: Torso frame assembly">
+              <img src="../assets/img/log_20261125_151942.jpg" width="1200" height="1600" alt="The robot seated on a chair with its torso frame mounted" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">09</span>Torso frame assembly</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="10 : Assembling together" aria-label="Enlarge: Assembling together">
+              <img src="../assets/img/log_20261126_132749.jpg" width="1200" height="1600" alt="Two team members working on the suspended robot" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">10</span>Assembling together</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="11 : Electrical wiring" aria-label="Enlarge: Electrical wiring">
+              <img src="../assets/img/log_20261202_191433.jpg" width="1600" height="1200" alt="A team member wiring electronics with the robot hanging behind" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">11</span>Electrical wiring</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="12 : Hand finishing a part" aria-label="Enlarge: Hand finishing a part">
+              <img src="../assets/img/log_20261204_143853.jpg" width="1600" height="1200" alt="A plate with a paper template clamped in a vise" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">12</span>Hand finishing a part</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="13 : Torso electronics" aria-label="Enlarge: Torso electronics">
+              <img src="../assets/img/log_20261209_211432.jpg" width="1200" height="1600" alt="Electronics, wiring and heatsink inside the torso frame" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">13</span>Torso electronics</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="14 : Emergency stop and wiring" aria-label="Enlarge: Emergency stop and wiring">
+              <img src="../assets/img/log_20261209_211442.jpg" width="1200" height="1600" alt="Torso frame wiring with emergency stop switches" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">14</span>Emergency stop and wiring</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="15 : Size next to Unitree G1" aria-label="Enlarge: Size next to Unitree G1">
+              <img src="../assets/img/log_20261209_232442.jpg" width="1200" height="1600" alt="Huphy 1.0 and a Unitree G1 hanging side by side" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">15</span>Size next to Unitree G1</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="16 : Torso and legs apart" aria-label="Enlarge: Torso and legs apart">
+              <img src="../assets/img/log_20261209_234711.jpg" width="1600" height="1200" alt="Torso and lower body separated during assembly" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">16</span>Torso and legs apart</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="17 : Full assembly, side view" aria-label="Enlarge: Full assembly, side view">
+              <img src="../assets/img/log_20261211_172429.jpg" width="1200" height="1600" alt="Side view of the suspended robot with electronics mounted" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">17</span>Full assembly, side view</figcaption>
+          </figure>
+        <figure class="mosaic-item">
+            <button class="mosaic-btn" data-caption="18 : Full body with electronics" aria-label="Enlarge: Full body with electronics">
+              <img src="../assets/img/log_20261211_180043.jpg" width="1200" height="1600" alt="The robot with electronics mounted, seated on a chair" loading="lazy">
+            </button>
+            <figcaption><span class="feat-idx">18</span>Full body with electronics</figcaption>
           </figure>
       </div>
       </div>
