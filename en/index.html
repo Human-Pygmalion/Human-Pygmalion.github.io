@@ -365,6 +365,7 @@ section{padding:96px 0;}
   padding:2px 8px;border-radius:59px;vertical-align:middle;
 }
 .m-status.active{background:var(--accent-deep);color:var(--paper);}
+.m-status.advisor{border:1px solid var(--accent-deep);color:var(--paper);}
 .m-status.alumni{border:1px solid var(--border-inset-2);color:var(--fog);}
 .m-team{font-family:var(--font-mono);font-size:12px;color:var(--smoke);}
 .m-task{font-size:14px;color:var(--ash);}
@@ -488,6 +489,8 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
   background:var(--graphite);border:1px solid var(--border-inset);border-radius:12px;
   padding:18px 22px;
 }
+.foot-people{display:flex;flex-direction:column;align-items:flex-end;gap:12px;}
+@media (max-width:760px){.foot-people{align-items:stretch;}}
 .foot-panel .foot-col-label{margin-bottom:10px;}
 .foot-panel p:last-child{margin-bottom:0;}
 @media (max-width:760px){.foot-row{grid-template-columns:1fr;gap:16px;}}
@@ -963,6 +966,12 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="m-team">Perception</div>
         <div class="m-task">Sensor data acquisition and navigation algorithm integration</div>
       </div>
+      <div class="roster-group">Advisor</div>
+      <div class="member-row">
+        <div><span class="m-name">Donghwi Jung</span><span class="m-status advisor">ADVISOR</span></div>
+        <div class="m-team">Advisor, Soongsil University</div>
+        <div class="m-task">Advice on control and team organization. Assistant Professor, School of Electronic Engineering, Soongsil University</div>
+      </div>
 
       <div class="roster-group">Past Members</div>
       <div class="member-row">
@@ -1072,9 +1081,15 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <p>E-mail : <a href="mailto:dongyub39@snu.ac.kr">dongyub39@snu.ac.kr</a></p>
         <p>Location : Room 212, Building 36, Seoul National University (ARIL)<br>1 Gwanak-ro, Gwanak-gu, Seoul, Korea</p>
       </div>
+      <div class="foot-people">
       <div class="foot-col foot-panel">
         <div class="foot-col-label">Supervisor</div>
         <p><a href="https://aril.snu.ac.kr/director" target="_blank" rel="noopener">Seong-Woo Kim ↗</a></p>
+      </div>
+      <div class="foot-col foot-panel">
+        <div class="foot-col-label">Advisor</div>
+        <p><a href="https://robot.ssu.ac.kr/" target="_blank" rel="noopener">Donghwi Jung, HuBot Lab ↗</a></p>
+      </div>
       </div>
       </div>
     </div>
