@@ -125,7 +125,7 @@ T = [
  ('<div class="m-task">험지 주행 알고리즘 개발</div>', '<div class="m-task">Rough-terrain navigation algorithm development</div>'),
  ('<span class="m-name">공지윤</span>', '<span class="m-name">Jiyoon Gong</span>'),
  ('<span class="m-name">정동휘</span>', '<span class="m-name">Donghwi Jung</span>'),
- ('제어 및 조직 운영 자문, 숭실대학교 전자정보공학부 조교수', 'Advice on control and team organization. Assistant Professor, School of Electronic Engineering, Soongsil University'),
+ ('제어 및 조직 운영 자문', 'Advice on control and team organization'),
  ('<div class="m-task">센서 데이터 취득 및 주행 알고리즘 통합</div>', '<div class="m-task">Sensor data acquisition and navigation algorithm integration</div>'),
  ('<span class="m-name">서동우</span>', '<span class="m-name">Dongwoo Seo</span>'),
  ('다리 구동부 기구 설계 및 초기 제어 실험 참여', 'Leg drivetrain mechanical design, early control experiments'),
