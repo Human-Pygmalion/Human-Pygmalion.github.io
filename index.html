@@ -458,9 +458,11 @@ section{padding:96px 0;}
 .pos-head-wrap{text-align:center;margin-bottom:32px;}
 .pos-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;}
 .pos-grid .card{grid-column:span 2;}
-.pos-grid .card:nth-child(4){grid-column:2 / span 2;}
+/* a short last row is centered */
+.pos-grid .card:nth-last-child(2):nth-child(3n+1){grid-column:2 / span 2;}
+.pos-grid .card:last-child:nth-child(3n+1){grid-column:3 / span 2;}
 @media (max-width:860px){.pos-grid{grid-template-columns:1fr;}}
-@media (max-width:860px){.pos-grid .card,.pos-grid .card:nth-child(4){grid-column:auto;}}
+@media (max-width:860px){.pos-grid .card,.pos-grid .card:nth-last-child(2):nth-child(3n+1),.pos-grid .card:last-child:nth-child(3n+1){grid-column:auto;}}
 .pos-qty{
   display:inline-block;background:var(--iron);border:1px solid var(--border-inset);
   border-radius:59px;padding:8px 18px;font-family:var(--font-mono);font-size:14px;letter-spacing:0.05em;color:var(--signal-blue);
@@ -613,6 +615,18 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="pos-pref">요구 - C++/Python, 강화학습 또는 로보틱스 제어에 관심</div>
       </div>
       <div class="card">
+        <div class="pos-qty">QTY : 2명</div>
+        <div class="pos-name">Sim2Real 최적화</div>
+        <div class="pos-desc">현실을 시뮬레이션에서 정밀하게 모델링하고, 학습한 정책을 현실에 배포하며 간극을 분석하고 해결</div>
+        <div class="pos-pref">요구 - 자동제어, 모터 및 물리 시스템 모델링, mjlab 또는 Isaac Lab 경험</div>
+      </div>
+      <div class="card">
+        <div class="pos-qty">QTY : 1명</div>
+        <div class="pos-name">Whole-Body Foundation Model 연구</div>
+        <div class="pos-desc">Humanoid whole-body foundation model 연구</div>
+        <div class="pos-pref">요구 - 휴머노이드 whole-body control 또는 VLA 등 foundation model 연구 경험</div>
+      </div>
+      <div class="card">
         <div class="pos-qty">OPEN POSITION</div>
         <div class="pos-name">Actuator 설계 및 제작</div>
         <div class="pos-desc">준직접구동(QDD) 액츄에이터의 코일과 감속기 설계 및 제작</div>
@@ -623,6 +637,12 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="pos-name">로봇 손 설계 및 제작</div>
         <div class="pos-desc">오픈소스 로봇 손가락과 손을 분석하고, scratch부터 직접 설계 및 제작</div>
         <div class="pos-pref">요구 - 경질/연질 소재, 텐던 또는 소형 액츄에이터 관련 경험</div>
+      </div>
+      <div class="card">
+        <div class="pos-qty">QTY : 1명</div>
+        <div class="pos-name">Dexterous Hand Manipulation 연구</div>
+        <div class="pos-desc">Humanoid 양손에 달린 dexterous hand 조작 연구</div>
+        <div class="pos-pref">요구 - 강화학습 또는 모방학습을 이용한 로봇 연구 경험</div>
       </div>
     </div>
 

@@ -458,9 +458,11 @@ section{padding:96px 0;}
 .pos-head-wrap{text-align:center;margin-bottom:32px;}
 .pos-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;}
 .pos-grid .card{grid-column:span 2;}
-.pos-grid .card:nth-child(4){grid-column:2 / span 2;}
+/* a short last row is centered */
+.pos-grid .card:nth-last-child(2):nth-child(3n+1){grid-column:2 / span 2;}
+.pos-grid .card:last-child:nth-child(3n+1){grid-column:3 / span 2;}
 @media (max-width:860px){.pos-grid{grid-template-columns:1fr;}}
-@media (max-width:860px){.pos-grid .card,.pos-grid .card:nth-child(4){grid-column:auto;}}
+@media (max-width:860px){.pos-grid .card,.pos-grid .card:nth-last-child(2):nth-child(3n+1),.pos-grid .card:last-child:nth-child(3n+1){grid-column:auto;}}
 .pos-qty{
   display:inline-block;background:var(--iron);border:1px solid var(--border-inset);
   border-radius:59px;padding:8px 18px;font-family:var(--font-mono);font-size:14px;letter-spacing:0.05em;color:var(--signal-blue);
@@ -613,6 +615,18 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="pos-pref">REQUIRED - C++/Python, interest in reinforcement learning or robot control</div>
       </div>
       <div class="card">
+        <div class="pos-qty">OPENINGS : 2</div>
+        <div class="pos-name">Sim2Real Optimization</div>
+        <div class="pos-desc">Model the real robot precisely in simulation, deploy learned policies to hardware, and analyze and close the sim-to-real gap</div>
+        <div class="pos-pref">REQUIRED - Control engineering, motor and physical-system modeling, experience with mjlab or Isaac Lab</div>
+      </div>
+      <div class="card">
+        <div class="pos-qty">OPENINGS : 1</div>
+        <div class="pos-name">Whole-Body Foundation Model Research</div>
+        <div class="pos-desc">Research on whole-body foundation models for humanoids</div>
+        <div class="pos-pref">REQUIRED - Research experience in humanoid whole-body control or foundation models such as VLA</div>
+      </div>
+      <div class="card">
         <div class="pos-qty">OPEN POSITION</div>
         <div class="pos-name">Actuator Design &amp; Build</div>
         <div class="pos-desc">Design and build coils and reducers for quasi-direct-drive (QDD) actuators</div>
@@ -623,6 +637,12 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
         <div class="pos-name">Robot Hand Design &amp; Build</div>
         <div class="pos-desc">Analyze open-source robot fingers and hands, then design and build one from scratch</div>
         <div class="pos-pref">REQUIRED - Experience with rigid and flexible materials, tendons, or compact actuators</div>
+      </div>
+      <div class="card">
+        <div class="pos-qty">OPENINGS : 1</div>
+        <div class="pos-name">Dexterous Hand Manipulation Research</div>
+        <div class="pos-desc">Research on manipulation with the dexterous hands of a humanoid</div>
+        <div class="pos-pref">REQUIRED - Robotics research experience using reinforcement learning or imitation learning</div>
       </div>
     </div>
 
