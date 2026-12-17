@@ -316,7 +316,7 @@ section{padding:96px 0;}
 
 /* column widths follow the aspect ratios (16:9, 9:16, 9:16), so all three
    clips share one height; on phones the two portraits sit under the wide one */
-.demo-row{display:grid;grid-template-columns:1.7778fr .5625fr .5625fr;gap:16px;align-items:start;}
+.demo-row{display:grid;grid-template-columns:2.025fr .5625fr .5625fr;gap:16px;align-items:start;}
 .demo-row figure{margin:0;min-width:0;}
 .demo-row,.hw-row{margin-bottom:16px;}
 /* four portrait shots: fill the row, two by two on phones */
@@ -324,8 +324,8 @@ section{padding:96px 0;}
 .jrows.hw-row::after{content:none;}
 @media (max-width:640px){.jrows.hw-row{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:760px){.demo-row{grid-template-columns:1fr 1fr;}.demo-wide{grid-column:1/-1;}}
-.demo-row iframe,.demo-row video{display:block;width:100%;height:auto;border:0;border-radius:12px;background:var(--obsidian);aspect-ratio:9/16;object-fit:cover;}
-.demo-wide iframe{aspect-ratio:16/9;}
+.demo-row video{display:block;width:100%;height:auto;border:0;border-radius:12px;background:var(--obsidian);aspect-ratio:9/16;object-fit:cover;}
+.demo-wide video{aspect-ratio:1280/632;}
 .demo-row figcaption{margin-top:10px;font-size:13.5px;color:var(--ash);}
 
 /* ---------- lightbox ---------- */
@@ -388,7 +388,7 @@ section{padding:96px 0;}
 .media-video-card video{display:block;width:100%;aspect-ratio:16/9;background:#000;cursor:zoom-in;}
 .media-video-card video:focus-visible{outline:2px solid var(--signal-blue);outline-offset:-4px;}
 .media-video-wide{grid-column:1/-1;}
-.media-video-card iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#000;}
+.media-video-wide video{aspect-ratio:1280/632;}
 .media-video-copy{padding:18px 20px 20px;}
 .media-video-copy h3{font-size:18px;}
 .media-video-copy p{margin:7px 0 0;color:var(--smoke);font-size:14px;line-height:1.55;}
@@ -695,11 +695,11 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
     <div class="mosaic-frame">
     <div class="demo-row">
       <figure class="demo-wide">
-        <iframe src="https://www.youtube-nocookie.com/embed/9wkIlZruQnk?enablejsapi=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;loop=1&amp;playlist=9wkIlZruQnk" title="보행 테스트 영상, 실물과 시뮬 비교" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <video class="demo-video" width="1280" height="632" src="assets/video/gait_analysis.mp4" poster="assets/video/gait_analysis_poster.jpg" muted="muted" loop="" playsinline="" controls="controls" preload="metadata" aria-label="보행 테스트 영상, 실물과 시뮬 비교"></video>
         <figcaption>보행 테스트, 실물과 시뮬</figcaption>
       </figure>
       <figure class="demo-tall">
-        <iframe src="https://www.youtube-nocookie.com/embed/wec5eO1BReo?enablejsapi=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;loop=1&amp;playlist=wec5eO1BReo" title="Huphy 1.0 보행 테스트 영상" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <video class="demo-video" width="720" height="1280" src="assets/video/walk_test_short.mp4" poster="assets/video/walk_test_short_poster.jpg" muted="muted" loop="" playsinline="" controls="controls" preload="metadata" aria-label="Huphy 1.0 보행 테스트 영상"></video>
         <figcaption>보행 테스트</figcaption>
       </figure>
       <figure class="demo-tall">
@@ -1014,7 +1014,7 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
 
     <div class="media-videos">
       <article class="media-video-card media-video-wide">
-        <iframe src="https://www.youtube-nocookie.com/embed/9wkIlZruQnk?enablejsapi=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;loop=1&amp;playlist=9wkIlZruQnk" title="보행 분석 영상" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <video class="media-hover-video" width="1280" height="632" src="assets/video/gait_analysis.mp4" poster="assets/video/gait_analysis_poster.jpg" muted="muted" loop="" playsinline="" role="button" tabindex="0" preload="metadata" aria-label="보행 분석 영상"></video>
         <div class="media-video-copy"><h3>Gait Analysis</h3><p>실물 보행과 시뮬레이션을 같은 명령으로 비교</p></div>
       </article>
       <article class="media-video-card">
@@ -1119,17 +1119,12 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var canHover = window.matchMedia('(hover: hover)').matches;
     document.querySelectorAll('.demo-row figure, .media-video-wide').forEach(function(fig){
-      var frame = fig.querySelector('iframe'), video = fig.querySelector('video'), want = false;
-      function apply(){
-        if(video){
-          if(want){ video.muted = true; video.play().catch(function(){}); } else video.pause();
-        } else {
-          frame.contentWindow.postMessage(JSON.stringify({event:'command', func: want ? 'playVideo' : 'pauseVideo', args: []}), 'https://www.youtube-nocookie.com');
-        }
+      var video = fig.querySelector('video'), want = false;
+      function set(on){
+        if(on === want) return;
+        want = on;
+        if(on){ video.muted = true; video.play().catch(function(){}); } else video.pause();
       }
-      function set(on){ if(on !== want){ want = on; apply(); } }
-      // the player may still be loading when first asked
-      if(frame) frame.addEventListener('load', function(){ if(want){ apply(); setTimeout(apply, 1000); } });
       if(canHover){
         fig.addEventListener('mouseenter', function(){ set(true); });
         fig.addEventListener('mouseleave', function(){ set(false); });

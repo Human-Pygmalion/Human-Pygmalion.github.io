@@ -199,12 +199,12 @@ T = [
  ('alt="전장을 얹고 의자에 앉힌 로봇"', 'alt="The robot with electronics mounted, seated on a chair"'),
  ('<span class="feat-idx">REAL</span>전장 장착 후 전신', '<span class="feat-idx">REAL</span>Full body with electronics'),
  # demo
- ('title="보행 테스트 영상, 실물과 시뮬 비교"', 'title="Walking test video, real robot and simulation"'),
+ ('aria-label="보행 테스트 영상, 실물과 시뮬 비교"', 'aria-label="Walking test video, real robot and simulation"'),
  ('<figcaption>보행 테스트, 실물과 시뮬</figcaption>', '<figcaption>Walking test, real and sim</figcaption>'),
- ('title="Huphy 1.0 보행 테스트 영상"', 'title="Huphy 1.0 walking test video"'),
+ ('aria-label="Huphy 1.0 보행 테스트 영상"', 'aria-label="Huphy 1.0 walking test video"'),
  ('<figcaption>보행 테스트</figcaption>', '<figcaption>Walking test</figcaption>'),
  ('<figcaption>다리 구동 테스트</figcaption>', '<figcaption>Leg actuation test</figcaption>'),
- ('title="보행 분석 영상"', 'title="Gait analysis video"'),
+ ('aria-label="보행 분석 영상"', 'aria-label="Gait analysis video"'),
  ('<p>실물 보행과 시뮬레이션을 같은 명령으로 비교</p>', '<p>The real robot and the simulation walking on the same commands</p>'),
  # footer
  ('<p class="foot-note">방문 통계(방문 시각, 머문 시간, 지역)를 Umami로 수집하며 쿠키는 쓰지 않습니다.</p>',
