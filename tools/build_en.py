@@ -40,7 +40,7 @@ T = [
  ('오픈소스 로봇 손가락과 손을 분석하고, scratch부터 직접 설계 및 제작', 'Analyze open-source robot fingers and hands, then design and build one from scratch'),
  ('요구 - 경질/연질 소재, 텐던 또는 소형 액츄에이터 관련 경험', 'REQUIRED - Experience with rigid and flexible materials, tendons, or compact actuators'),
  ('QTY : 2명', 'OPENINGS : 2'),
- ('QTY : 1명', 'OPENINGS : 1', 2),
+ ('QTY : 1명', 'OPENINGS : 1', 3),
  ('<div class="pos-name">Sim2Real 최적화</div>', '<div class="pos-name">Sim2Real Optimization</div>'),
  ('현실을 시뮬레이션에서 정밀하게 모델링하고, 학습한 정책을 현실에 배포하며 간극을 분석하고 해결', 'Model the real robot precisely in simulation, deploy learned policies to hardware, and analyze and close the sim-to-real gap'),
  ('요구 - 자동제어, 모터 및 물리 시스템 모델링, mjlab 또는 Isaac Lab 경험', 'REQUIRED - Control engineering, motor and physical-system modeling, experience with mjlab or Isaac Lab'),
