@@ -494,6 +494,12 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
 .foot-people{display:flex;flex-direction:column;align-items:flex-end;gap:12px;}
 @media (max-width:760px){.foot-people{align-items:stretch;}}
 .foot-panel .foot-col-label{margin-bottom:10px;}
+.foot-col a.sup-card{display:flex;align-items:center;gap:16px;margin:0;color:var(--paper);}
+.sup-card img{width:110px;height:120px;object-fit:cover;border-radius:10px;flex:0 0 auto;}
+.sup-text{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.sup-name{font-size:20px;font-weight:600;color:var(--paper);letter-spacing:-0.01em;}
+.sup-sub{font-size:13px;color:var(--ash);line-height:1.5;}
+.foot-col a.sup-card:hover .sup-name{text-decoration:underline;}
 .foot-panel p:last-child{margin-bottom:0;}
 @media (max-width:760px){.foot-row{grid-template-columns:1fr;gap:16px;}}
 .foot-mark{display:flex;align-items:center;gap:9px;font-size:18px;color:var(--paper);}
@@ -1116,7 +1122,14 @@ footer{border-top:1px solid var(--border-inset);padding:64px 0 48px;}
       <div class="foot-people">
       <div class="foot-col foot-panel">
         <div class="foot-col-label">Supervisor</div>
-        <p><a href="https://aril.snu.ac.kr/director" target="_blank" rel="noopener">Seong-Woo Kim ↗</a></p>
+        <a class="sup-card" href="https://aril.snu.ac.kr/director" target="_blank" rel="noopener">
+          <img src="assets/img/kim_seongwoo.jpg" alt="Seong-Woo Kim 교수 프로필 사진" width="110" height="120">
+          <span class="sup-text">
+            <span class="sup-name">Seong-Woo Kim ↗</span>
+            <span class="sup-sub">Professor, Seoul National University</span>
+            <span class="sup-sub">Autonomous Robot Intelligence Lab (ARILab)</span>
+          </span>
+        </a>
       </div>
       <div class="foot-col foot-panel">
         <div class="foot-col-label">Advisor</div>
