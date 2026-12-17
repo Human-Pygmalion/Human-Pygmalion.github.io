@@ -23,7 +23,7 @@ T = [
  ('>팀에 합류하기</a>', '>Join the team</a>'),
  # recruiting
  ('새로운 도전적 여정에 함께할 여러분을 기다립니다.', 'We are looking for people to join a new and ambitious journey.'),
- ('QTY : 1~2명', 'OPENINGS : 1 to 2', 2), ('QTY : 1~3명', 'OPENINGS : 1 to 3'),
+ ('QTY : 1~2명', 'OPENINGS : 1 to 2', 3), ('QTY : 1~3명', 'OPENINGS : 1 to 3'),
  ('<div class="pos-name">상체 기구 설계</div>', '<div class="pos-name">Upper-body Mechanical Design</div>'),
  ('<div class="pos-name">디지털 제작</div>', '<div class="pos-name">Digital Fabrication</div>'),
  ('<div class="pos-name">제어</div>', '<div class="pos-name">Control</div>'),
@@ -50,6 +50,9 @@ T = [
  ('<div class="pos-name">Dexterous Hand Manipulation 연구</div>', '<div class="pos-name">Dexterous Hand Manipulation Research</div>'),
  ('Humanoid 양손에 달린 dexterous hand 조작 연구', 'Research on manipulation with the dexterous hands of a humanoid'),
  ('요구 - 강화학습 또는 모방학습을 이용한 로봇 연구 경험', 'REQUIRED - Robotics research experience using reinforcement learning or imitation learning'),
+ ('<div class="pos-name">Navigation</div>', '<div class="pos-name">Navigation</div>'),
+ ('험지 등 다양한 환경에서 휴머노이드가 자율주행하기 위한 환경 인식, 위치 추정, 경로 계획 알고리즘 개발', 'Develop perception, localization, and path planning algorithms for autonomous humanoid navigation in diverse environments, including rough terrain'),
+ ('요구 - ROS 기반 로봇 자율주행 시스템 개발 경험', 'REQUIRED - Experience developing ROS-based autonomous robot navigation systems'),
  ('프로젝트에 관심이 있다면 메일로 연락해 주세요.', 'Interested in the project? Send us an e-mail.'),
  ('지원기간 : 수시모집', 'Application period : rolling'),
  ('제출 문서 : 지원동기, 지원 파트, 관련 프로젝트나 경험을 형식 무관하게 정리 (추천 : PPT / MS Word → PDF)', 'What to submit : your motivation, the part you are applying for, and related projects or experience, in any format (recommended : PPT / MS Word exported to PDF)'),
