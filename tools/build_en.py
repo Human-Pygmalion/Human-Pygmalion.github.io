@@ -57,6 +57,7 @@ T = [
  ('Foundation Model을 활용하여 사용자의 명령을 이해하고, 작업을 계획하고 수행하는 휴머노이드 에이전트 연구', 'Research on humanoid agents that use foundation models to understand user commands and plan and carry out tasks'),
  ('요구 - Python, Agent 시스템 구축 경험, 로보틱스에 대한 관심', 'REQUIRED - Python, experience building agent systems, and an interest in robotics'),
  ('alt="Seong-Woo Kim 교수 프로필 사진"', 'alt="Profile photo of Professor Seong-Woo Kim"'),
+ ('alt="Huphy 하체, 그리고 로봇에 입힌 서울대 티셔츠와 함께 주먹을 쥐고 찍은 Human Pygmalion 팀 단체사진"', 'alt="Human Pygmalion team group photo with fists raised, posing beside the Huphy lower body and robots wearing Seoul National University T-shirts"'),
  ('프로젝트에 관심이 있다면 메일로 연락해 주세요.', 'Interested in the project? Send us an e-mail.'),
  ('지원기간 : 수시모집', 'Application period : rolling'),
  ('제출 문서 : 지원동기, 지원 파트, 관련 프로젝트나 경험을 형식 무관하게 정리 (추천 : PPT / MS Word → PDF)', 'What to submit : your motivation, the part you are applying for, and related projects or experience, in any format (recommended : PPT / MS Word exported to PDF)'),
