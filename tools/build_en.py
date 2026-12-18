@@ -144,7 +144,7 @@ T = [
  ('<div class="m-task">험지 주행 알고리즘 개발</div>', '<div class="m-task">Rough-terrain navigation algorithm development</div>'),
  ('<span class="m-name">공지윤</span>', '<span class="m-name">Jiyoon Gong</span>'),
  ('<span class="m-name">김성우</span>', '<span class="m-name">Seong-Woo Kim</span>'),
- ('자율로봇지능 연구실 지도교수', 'Supervisor of the Autonomous Robot Intelligence Lab'),
+ ('Human Pygmalion 프로젝트 지도', 'Supervises the Human Pygmalion project'),
  ('<span class="m-name">정동휘</span>', '<span class="m-name">Donghwi Jung</span>'),
  ('제어 및 조직 운영 자문', 'Advice on control and team organization'),
  ('<div class="m-task">센서 데이터 취득 및 주행 알고리즘 통합</div>', '<div class="m-task">Sensor data acquisition and navigation algorithm integration</div>'),
